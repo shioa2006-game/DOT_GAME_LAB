@@ -50,7 +50,12 @@
    const arrow = make('span', '', '→');
    arrow.setAttribute('aria-hidden', 'true');
    launch.append(arrow);
-   info.append(meta, title, en, make('p', 'caption', item.caption), launch);
+   const note = make('a', 'note-link', 'LAB NOTE');
+   note.href = './note.html?game=' + item.id;
+   note.setAttribute('aria-label', 'LAB NOTE：' + item.title + 'の研究記録');
+   const actions = make('div', 'card-actions');
+   actions.append(launch, note);
+   info.append(meta, title, en, make('p', 'caption', item.caption), actions);
    const article = make('article', 'game-card' + (index === 0 ? ' featured' : ''));
    article.append(art, info);
    return article;
