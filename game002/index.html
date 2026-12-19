@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15192e"><title>雲継ぎ郵便 | DOT GAME LAB</title><link rel="icon" href="../assets/dot-mark.svg"><link rel="stylesheet" href="./style.css"><script src="./game.js" defer></script></head><body>
+<header class="bar"><a href="../#works">← DOT GAME LAB</a><button id="audio" type="button" aria-pressed="false">音 OFF</button></header>
+<main>
+<section id="cover" class="cover">
+ <p class="eyebrow">DOT GAME LAB · EXPERIMENT 002</p>
+ <h1>雲継ぎ郵便<span>Cloud Relay Post</span></h1>
+ <svg class="sky" viewBox="0 0 460 202" role="img" aria-label="しま模様の気球が、夕空の雲の間を飛ぶ">
+ <defs><linearGradient id="dusk" x2=".7" y2="1"><stop stop-color="#141829"/><stop offset="1" stop-color="#584362"/></linearGradient><linearGradient id="ball" x2="1" y2=".5"><stop stop-color="#ff975c"/><stop offset="1" stop-color="#ffe5a5"/></linearGradient><pattern id="stars" width="69" height="47" patternUnits="userSpaceOnUse"><circle cx="8" cy="7" r="1" fill="#fff6cb" opacity=".65"/><circle cx="50" cy="27" r=".7" fill="#ffc697" opacity=".55"/></pattern></defs>
+ <rect width="460" height="202" rx="18" fill="url(#dusk)"/><rect width="460" height="202" rx="18" fill="url(#stars)"/>
+ <circle cx="363" cy="60" r="37" fill="#f5bd9b" opacity=".7"/><path d="M0 157Q59 132 99 155T215 158T347 141T460 146V202H0Z" fill="#302744"/><path d="M0 187Q44 169 104 179T229 170T382 165T460 170V202H0Z" fill="#24243c"/>
+ <g fill="#e0aac0" opacity=".38"><path d="M31 120h144q-18-20-45-16-10-18-33-14-14 2-20 15-25-3-46 15z"/><path d="M296 156h150q-14-21-44-16-15-23-39-14-10 3-18 13-28 0-49 17z"/></g>
+ <path d="M44 151C87 36 328 153 409 67" fill="none" stroke="#f9cfb3" stroke-dasharray="2 7" stroke-linecap="round"/>
+ <g transform="translate(225 76)" stroke="#422943" stroke-width="2" stroke-linejoin="round"><path d="M-42-8c0-49 84-49 84 0 0 27-19 49-34 61H-8C-23 41-42 19-42-8Z" fill="url(#ball)"/><path d="M-9 53C-21 20-27-26-17-43M8 53C21 20 27-26 17-43M0-46V52" fill="none" opacity=".55"/><path d="M-8 52v15m16-15v15M-13 65h26l-4 15H-9Z" fill="#ffca80"/><path d="m-6 71 6 4 6-4" fill="none"/></g></svg>
+ <p class="intro">夕空の工房をつないで、<br>街が待つ雲を届けよう。</p>
+ <p class="subintro">並べる順番で、同じ工房から違う雲が生まれる。<br>全5便の短いパズル。</p>
+ <button id="start" class="primary" type="button">最初の便を出す <span>→</span></button>
+</section>
+<section id="work" hidden aria-labelledby="mission">
+ <div class="work-head"><p id="progress" class="eyebrow"></p><div id="pips" aria-hidden="true"></div></div>
+ <div class="mission-banner"><div><h1 id="mission" tabindex="-1"></h1><p id="brief" class="brief"></p></div><svg viewBox="0 0 184 72" aria-hidden="true"><circle cx="149" cy="26" r="16" fill="#f9ae9c"/><path d="M0 59Q39 42 72 55T184 52V72H0Z" fill="#9772a1"/><path d="M0 64q38-8 67-2t52-1 65 1v10H0Z" fill="#624a76"/><path d="M11 44q36-32 80-8t76-15" fill="none" stroke="#ffe1bf" stroke-width="1.2" stroke-dasharray="2 5"/><path d="M93 14c-17 0-15 18-4 29h8c11-11 13-29-4-29z" fill="#ffd395" stroke="#503b65"/><path d="M93 15c-7 4-6 16-2 29m3-29c7 4 6 16 2 29m-7 2h8l-1 5h-6z" fill="none" stroke="#503b65"/><path d="M54 20h8m-4-4v8m65-10h7m-3.5-3.5v7" stroke="#f6ccd9"/></svg></div>
+ <div class="weather">
+  <div><strong>積み荷</strong><div id="cargo" class="tokens"></div></div>
+  <span aria-hidden="true">→</span>
+  <div><strong>お届け先の注文</strong><div id="goal" class="tokens"></div></div>
+ </div>
+ <section aria-labelledby="route-title" class="route">
+  <div class="strip-head"><h2 id="route-title">配送ルート</h2><button type="button" id="clear">並べ直す</button></div>
+  <div id="route" class="route-slots"></div>
+  <div id="preview" class="preview"></div>
+ </section>
+ <section aria-labelledby="stamp-title"><h2 id="stamp-title">工房をタップしてつなぐ</h2><div id="stamps" class="stamps"></div></section>
+ <button id="send" type="button" class="primary">このルートで届ける <span>→</span></button>
+ <div id="result" role="status" class="result" hidden></div>
+</section>
+<section id="end" class="cover end" hidden>
+ <p class="eyebrow">DELIVERY COMPLETE · 05/05</p>
+ <div class="seal" aria-hidden="true">✦</div>
+ <h1 tabindex="-1">最後の便が<br>届きました</h1>
+ <p class="intro">すべての街に雲が届き、空が明るくなった。</p>
+ <button id="again" class="primary" type="button">もう一度遊ぶ <span>↻</span></button>
+ <a class="note" href="../note.html?game=002">この実験の LAB NOTE</a>
+</section>
+</main></body></html>
