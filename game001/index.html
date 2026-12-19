@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c2a">
+<meta name="description" content="月のしずくで夜の花を咲かせる、小さな水路パズル。">
+<title>月雨の硝子庭</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./garden.js"></script>
+<script defer src="./play.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span class="moon"></span></div>
+<main>
+ <header class="top">
+  <a class="brand" href="./index.html" aria-label="月雨の硝子庭 タイトルへ"><span class="brand-mark">✧</span><span>月雨の硝子庭<small>MOONGLASS GARDEN</small></span></a>
+  <button id="sound" class="quiet" aria-pressed="false">♪ <span>消音中</span></button>
+ </header>
+ <section id="intro" class="cover">
+  <div class="cover-art" aria-hidden="true"><svg viewBox="0 0 500 260"><defs><linearGradient id="water"><stop stop-color="#b5fcdd" stop-opacity="0"/><stop offset=".5" stop-color="#b5fcdd"/><stop offset="1" stop-color="#b5fcdd" stop-opacity="0"/></linearGradient></defs><path d="M61 133h378M250 26v217" stroke="url(#water)" stroke-width="2"/><g fill="none" stroke="#8eeee0" stroke-opacity=".35"><ellipse cx="250" cy="132" rx="146" ry="54"/><ellipse cx="250" cy="132" rx="196" ry="78"/><path d="M250 12 459 132 250 252 41 132Z"/></g><g id="cover-flower" transform="translate(250 126)"></g><g id="cover-flower-left" transform="translate(113 155) scale(.54)"></g><g id="cover-flower-right" transform="translate(387 106) scale(.63)"></g><circle cx="250" cy="129" r="73" fill="none" stroke="#fcdca2" stroke-opacity=".43" stroke-dasharray="1 8"/></svg></div>
+  <p class="eyebrow">A LITTLE NIGHT PUZZLE</p>
+  <h1>月雨の硝子庭</h1>
+  <p class="lead">眠る庭に、ひとしずく。<br>水の道を見つけて、夜明けまでに花を咲かせよう。</p>
+  <button id="start" class="primary">庭に入る <span aria-hidden="true">↗</span></button>
+  <p class="intro-foot">全6庭園 · マウス / タッチ / キーボード</p>
+ </section>
+ <section id="game" class="game" hidden aria-label="庭園パズル">
+  <div class="section-head">
+   <div><p class="eyebrow" id="chapter"></p><h1 id="levelName"></h1></div>
+   <div class="progress" id="progress"></div>
+  </div>
+  <div class="scene">
+   <div class="plot">
+    <div id="board" class="board" aria-label="庭の盤面"></div>
+    <div class="plot-foot"><span>○ しずくを落とす場所</span><span>✦ 花に水を届ける</span></div>
+   </div>
+   <aside class="panel" aria-label="庭の状態と操作">
+    <div class="gauges">
+     <div><span class="label">残りのしずく</span><strong id="leftStat"></strong></div>
+     <div><span class="label">咲いた花</span><strong id="bloomStat"></strong></div>
+    </div>
+    <div class="fieldnote"><div class="note-title" id="noteTitle">庭の手帖</div><p id="message" role="status" aria-live="polite"></p></div>
+    <button id="pour" class="primary" disabled>しずくを落とす <span aria-hidden="true">↓</span></button>
+    <div class="tools"><button id="undo" class="quiet">↶ 一手戻す</button><button id="reset" class="quiet">↻ やり直す</button></div>
+    <details><summary>遊び方</summary><p>丸い水の輪を選ぶと流れが見えます。「しずくを落とす」で確定。花の下の小さな丸の数だけ水を受けた花が咲き、もう一度当てるとあふれます。石で水が止まり、水門は一度当てると開きます。</p><p>PC：盤面の輪に Tab で移動、Enter で選択。操作ボタンは Enter または Space。</p></details>
+   </aside>
+  </div>
+ </section>
+ <section id="end" class="cover ending" hidden>
+  <div class="ending-star" aria-hidden="true">✺</div>
+  <p class="eyebrow">DAWN / 06</p><h1>庭に、朝が来た。</h1>
+  <p class="lead">六つの庭が、あなたのしずくで目を覚ましました。</p>
+  <p id="endingStat"></p>
+  <button id="again" class="primary">最初の庭へ <span aria-hidden="true">↻</span></button>
+ </section>
+ <footer>✧ <span>月の光が、水の道を描く。</span> <span class="folio">GARDEN STUDIES / 001</span></footer>
+</main>
+</body>
+</html>
