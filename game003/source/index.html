@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101c25"><title>雪灯りのトト · Frostwake</title><link rel="stylesheet" href="style.css"><script src="rules.js" defer></script><script src="chapters.js" defer></script><script src="art.js" defer></script><script src="game.js" defer></script></head>
+<body><div class="app">
+<header class="top"><a href="#home" id="homeLink" aria-label="タイトルへ"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c1.8 9 5 12.2 14 14-9 1.8-12.2 5-14 14C14.2 21 11 17.8 2 16 11 14.2 14.2 11 16 2Z" fill="currentColor"/><circle cx="16" cy="16" r="3" fill="#162522"/></svg><span>雪灯りのトト</span></a><div class="utilities"><button id="help" aria-label="遊び方">?</button><button id="sound" aria-pressed="false">音 OFF</button></div></header>
+<main>
+<section id="home" class="cover paper">
+ <canvas id="poster" width="820" height="490" aria-hidden="true"></canvas>
+ <div class="cover-copy"><div class="label">FROSTWAKE <i></i> A WINTER TALE</div>
+ <h1>雪灯りのトト</h1>
+ <p>消えた灯りを集めて、雪の森を起こそう。</p>
+ <button id="start" class="gold">森へ出発 <span>→</span></button>
+ <button id="resume" class="outline" hidden>つづきから <span>→</span></button>
+ <button id="trailHome" class="text-btn" hidden>旅の絵はがき</button></div>
+</section>
+<section id="play" hidden>
+ <div class="scene-head">
+  <canvas id="postmark" width="660" height="220" aria-hidden="true"></canvas><div class="scene-title-copy"><div class="label" id="chapter"></div><h1 id="sceneTitle" tabindex="-1"></h1></div>
+  <button id="trail" class="outline small">旅の地図</button>
+ </div>
+ <div class="stage">
+  <div class="left">
+   <div class="canvas-shell"><canvas id="board" width="630" height="720" aria-label="氷の盤面。スワイプで移動できます。"></canvas></div>
+  </div>
+  <aside class="sidebar paper">
+   <canvas id="companionArt" width="588" height="145" aria-hidden="true"></canvas><div class="goal"><span class="star" aria-hidden="true">✦</span><div><b id="objective"></b><div id="lampMeter"></div></div></div>
+   <p class="instruction" id="instruction"></p>
+   <div id="toolbox"><div class="controls" aria-label="移動">
+    <button class="arrow" data-dir="0" aria-label="上">↑</button>
+    <button class="arrow" data-dir="3" aria-label="左">←</button>
+    <button class="arrow" data-dir="2" aria-label="下">↓</button>
+    <button class="arrow" data-dir="1" aria-label="右">→</button>
+   </div>
+   <div class="local-actions">
+    <button id="undo" class="outline">↶ 一手戻す</button><button id="retry" class="outline">やり直す</button><button id="hint" class="outline">ヒント</button>
+   </div>
+   <p id="hintText" class="hint-text" hidden></p>
+   <p id="status" role="status" class="status" hidden></p>
+   </div><div id="resultCard" class="result-card" hidden></div><footer class="play-foot"><span id="moveCount"></span><span>スワイプ・列をタップ / 矢印</span></footer>
+  </aside>
+ </div>
+</section>
+<section id="ending" class="cover paper" hidden>
+ <canvas id="endArt" width="820" height="490" aria-hidden="true"></canvas>
+ <div class="cover-copy"><p class="label">JOURNEY COMPLETE</p><h1>森が目を覚ました</h1><p id="endingText"></p><p id="moreLamps" class="end-extra"></p><button id="viewTrail" class="gold">旅の絵はがき <span>→</span></button><button id="again" class="text-btn">タイトルへ</button></div>
+</section>
+</main>
+<footer class="site-foot"><span>FROSTWAKE</span><span>DOT GAME LAB · 003</span></footer>
+</div>
+<dialog id="panel">
+ <div class="modal-top"><h2 id="panelTitle"></h2><button id="closePanel" aria-label="閉じる">×</button></div>
+ <div id="panelBody"></div>
+</dialog>
+<template id="helpTemplate"><div class="how">
+ <p><b>氷を滑る</b> 盤面をスワイプ、または矢印ボタン。トトと同じ列・行の氷をタップしても進めます。PCは方向キーも可。岩や岸の手前で止まります。</p>
+ <p><b>雪灯を集める</b> 暗いつぼみを通ると点灯。灯った花は、次に通ると足場になって止まれます。</p>
+ <p><b>門へ</b> 指定の数だけ灯すと門が開きます。クリア後、その庭に残って満灯を探すこともできます。道は一手ずつ戻せます。</p>
+ <p><b>保存</b> 通過した庭・途中のルート・記録を保存します。環境によって保存できない場合があります。</p>
+</div></template>
+</body></html>
